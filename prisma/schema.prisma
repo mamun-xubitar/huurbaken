@@ -1,0 +1,70 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum Role {
+  ADMIN
+  USER
+}
+
+enum InquiryLocale {
+  EN
+  NL
+}
+
+enum InquiryPropertyType {
+  APARTMENT
+  HOUSE
+  MULTI_FAMILY
+  OTHER
+}
+
+enum InquiryStatus {
+  NEW
+  CONTACTED
+  CLOSED
+}
+
+model User {
+  id           String    @id @default(cuid())
+  email        String    @unique
+  name         String
+  passwordHash String
+  role         Role      @default(USER)
+  isActive     Boolean   @default(true)
+  image        String?
+  /// Incremented on password change / deactivation to revoke existing sessions.
+  tokenVersion Int       @default(0)
+  lastLoginAt  DateTime?
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+
+  @@index([role])
+  @@index([isActive])
+  @@index([createdAt])
+}
+
+model PropertyInquiry {
+  id           String              @id @default(cuid())
+  locale       InquiryLocale
+  propertyType InquiryPropertyType
+  location     String
+  monthlyRent  Decimal?            @db.Decimal(12, 2)
+  ownerName    String
+  email        String
+  phone        String?
+  message      String?
+  consentAt    DateTime
+  status       InquiryStatus       @default(NEW)
+  createdAt    DateTime            @default(now())
+  updatedAt    DateTime            @updatedAt
+
+  @@index([status, createdAt])
+  @@index([createdAt])
+  @@index([email])
+}
