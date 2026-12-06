@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Suspense, type ReactNode } from "react";
 import { AppAuthGate } from "@/components/layout/app-auth-gate";
+import { AppMobileSidebar } from "@/components/layout/app-mobile-sidebar";
 import { AppNav, AppNavSkeleton } from "@/components/layout/app-nav";
 import { AppTopbarUser } from "@/components/layout/app-topbar-user";
 import { Logo } from "@/components/layout/logo";
@@ -26,8 +27,15 @@ export default function AppLayout({ children }: { children: ReactNode }) {
 
       <div className="flex min-w-0 flex-col">
         <header className="sticky top-0 z-30 border-b border-border bg-background/85 backdrop-blur">
-          <div className="flex h-16 items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
-            <Logo href="/dashboard" className="lg:invisible" />
+          <div className="flex h-16 items-center justify-between gap-4 px-4 sm:px-6 lg:justify-end lg:px-8">
+            <div className="flex items-center gap-3 lg:hidden">
+              <AppMobileSidebar>
+                <Suspense fallback={<AppNavSkeleton />}>
+                  <AppNav />
+                </Suspense>
+              </AppMobileSidebar>
+              <Logo href="/dashboard" />
+            </div>
             <div className="flex items-center gap-3">
               <ThemeToggle className="hidden sm:inline-flex lg:hidden" />
               <Suspense fallback={<Skeleton className="size-9 rounded-full" />}>
@@ -35,11 +43,6 @@ export default function AppLayout({ children }: { children: ReactNode }) {
               </Suspense>
             </div>
           </div>
-          <nav aria-label="Main" className="border-t border-border px-2 py-1.5 lg:hidden">
-            <Suspense fallback={<Skeleton className="h-9 w-64" />}>
-              <AppNav orientation="horizontal" />
-            </Suspense>
-          </nav>
         </header>
 
         <main

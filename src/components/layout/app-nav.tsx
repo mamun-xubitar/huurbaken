@@ -1,5 +1,5 @@
 import { cn } from "cn";
-import { Building2, LayoutDashboard, Palette, UserRound, Users } from "lucide-react";
+import { Building2, LayoutDashboard, UserRound, Users } from "lucide-react";
 import { getSessionUser, isAdmin } from "@/modules/auth/auth.guard";
 import { NavLink } from "./nav-link";
 
@@ -16,7 +16,6 @@ export async function AppNav({
     { href: "/users", label: "Users", icon: Users, show: isAdmin(user) },
     { href: "/inquiries", label: "Property enquiries", icon: Building2, show: isAdmin(user) },
     { href: "/profile", label: "Profile", icon: UserRound, show: true },
-    { href: "/design-system", label: "Components", icon: Palette, show: true },
   ] as const;
 
   return (

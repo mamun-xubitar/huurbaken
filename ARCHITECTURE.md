@@ -9,7 +9,7 @@ src/
 ├─ app/                         Routing only (thin): pages, layouts, route handlers, metadata routes
 │  ├─ [locale]/                 Public pages: English and Dutch — /en and /nl
 │  ├─ (marketing)/              Administrator sign-in (/login)
-│  ├─ (app)/                    Authenticated: dashboard, inquiries, users, profile, design-system
+│  ├─ (app)/                    Authenticated: dashboard, inquiries, users, profile
 │  ├─ api/auth/[...nextauth]/   Auth.js handlers
 │  ├─ api/users/…               REST: /api/users, /api/users/[id], /api/users/me
 │  └─ robots.ts sitemap.ts manifest.ts opengraph-image.tsx error.tsx not-found.tsx …
@@ -17,8 +17,7 @@ src/
 │  ├─ auth/                     schema · service · guard (DAL) · actions · errors · components · providers
 │  ├─ user/                     schema · dto · repository · service · controller · actions · url · components
 │  ├─ inquiry/                  schema · repository · service · actions · MailerSend · components
-│  ├─ marketing/                translations and public page sections
-│  └─ design-system/            component gallery
+│  └─ marketing/                translations and public page sections
 ├─ components/{ui,layout,seo,providers}   Shared, feature-agnostic UI
 ├─ hooks/                       Reusable client hooks
 ├─ lib/                         Cross-cutting: errors, http, safe-action, prisma, env, zod, seo, logger, rate-limit

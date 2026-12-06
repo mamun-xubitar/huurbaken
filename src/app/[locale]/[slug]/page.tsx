@@ -1,5 +1,7 @@
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
+import { Suspense } from "react";
+import { PageSkeleton } from "@/components/layout/page-skeleton";
 import { buildMetadata } from "@/lib/seo";
 import { ContentPage } from "@/modules/marketing/components/content-page";
 import { MarketingShell } from "@/modules/marketing/components/marketing-shell";
@@ -43,7 +45,7 @@ export async function generateMetadata({
   };
 }
 
-export default async function LocalizedContentPage({ params }: PageProps<"/[locale]/[slug]">) {
+async function LocalizedContent({ params }: Pick<PageProps<"/[locale]/[slug]">, "params">) {
   const { locale, slug } = await params;
   if (!hasLocale(locale)) notFound();
   const page = pageFromSlug(locale, slug);
@@ -52,5 +54,19 @@ export default async function LocalizedContentPage({ params }: PageProps<"/[loca
     <MarketingShell locale={locale} page={page}>
       <ContentPage locale={locale} page={page} />
     </MarketingShell>
+  );
+}
+
+export default function LocalizedContentPage({ params }: PageProps<"/[locale]/[slug]">) {
+  return (
+    <Suspense
+      fallback={
+        <div className="px-4 py-12 sm:px-6">
+          <PageSkeleton />
+        </div>
+      }
+    >
+      <LocalizedContent params={params} />
+    </Suspense>
   );
 }

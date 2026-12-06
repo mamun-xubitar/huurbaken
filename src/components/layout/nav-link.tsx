@@ -37,7 +37,7 @@ export function NavLink({
         variant === "top" &&
           "px-3 py-2 text-muted-foreground hover:text-foreground aria-[current=page]:text-foreground",
         variant === "side" &&
-          "w-full px-3 py-2.5 text-muted-foreground hover:bg-accent hover:text-foreground aria-[current=page]:bg-secondary aria-[current=page]:text-secondary-foreground",
+          "min-h-11 w-full px-3 py-2.5 text-muted-foreground hover:bg-accent hover:text-foreground aria-[current=page]:bg-secondary aria-[current=page]:text-secondary-foreground lg:min-h-10",
         className,
       )}
     >
