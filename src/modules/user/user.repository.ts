@@ -82,11 +82,19 @@ export const userRepository = {
   },
 
   async stats(): Promise<UserStats> {
-    const [total, active, admins] = await prisma.$transaction([
-      prisma.user.count(),
-      prisma.user.count({ where: { isActive: true } }),
-      prisma.user.count({ where: { role: Role.ADMIN } }),
-    ]);
+    const rows = await prisma.user.groupBy({
+      by: ["role", "isActive"],
+      _count: { _all: true },
+    });
+    let total = 0;
+    let active = 0;
+    let admins = 0;
+    for (const row of rows) {
+      const count = row._count._all;
+      total += count;
+      if (row.isActive) active += count;
+      if (row.role === Role.ADMIN) admins += count;
+    }
     return { total, active, inactive: total - active, admins };
   },
 
